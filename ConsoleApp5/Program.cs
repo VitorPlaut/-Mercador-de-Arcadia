@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -55,11 +55,9 @@ class Program
                         Console.Write("Nome: ");
                         nome = Console.ReadLine();
 
-                        Console.Write("Preço: ");
-                        double.TryParse(Console.ReadLine(), out preco);
+                        preco = LerPreco();
 
-                        Console.Write("Dano: ");
-                        int.TryParse(Console.ReadLine(), out dano);
+                        dano = LerNumero("Dano: ");
 
                         raridade = LerRaridade();
 
@@ -84,13 +82,13 @@ class Program
 
                     case 3:
 
-                        Console.Write("Nome: ");
+                        Console.WriteLine("Nome: ");
                         nome = Console.ReadLine();
 
-                        Console.Write("Preço: ");
+                        Console.WriteLine("Preço: ");
                         double.TryParse(Console.ReadLine(), out preco);
 
-                        Console.Write("Tipo de magia: ");
+                        Console.WriteLine("Tipo de magia: ");
                         magia = Console.ReadLine();
 
                         raridade = LerRaridade();
@@ -104,59 +102,88 @@ class Program
 
                     case 5:
 
-                        Console.Write("ID do item: ");
-                        int id;
-
-                        if (int.TryParse(Console.ReadLine(), out id))
-                        {
-                            loja.VenderItem(id);
-                        }
-                        else
-                        {
-                            Console.ForegroundColor = ConsoleColor.Red;
-                            Console.WriteLine("ID inválido.");
-                            Console.ResetColor();
-                        }
+                        int id = LerNumero("ID do item: ");
+                        loja.VenderItem(id);
 
                         break;
                 }
             }
         }
 
-            static Raridade LerRaridade()
+        static Raridade LerRaridade()
         {
-            Console.WriteLine("Escolha a raridade:");
-            Console.WriteLine("1 - Comum");
-            Console.WriteLine("2 - Raro");
-            Console.WriteLine("3 - Epico");
-            Console.WriteLine("4 - Lendario");
-
             int r;
 
-            if (!int.TryParse(Console.ReadLine(), out r))
+            while (true)
+            {
+                Console.WriteLine("Escolha a raridade:");
+                Console.WriteLine("1 - Comum");
+                Console.WriteLine("2 - Raro");
+                Console.WriteLine("3 - Epico");
+                Console.WriteLine("4 - Lendario");
+
+                Console.WriteLine("Digite a opção:");
+
+                if (int.TryParse(Console.ReadLine(), out r))
+                {
+                    if (r == 1)
+                    {
+                        return Raridade.Comum;
+                    }
+                    else if (r == 2)
+                    {
+                        return Raridade.Raro;
+                    }
+                    else if (r == 3)
+                    {
+                        return Raridade.Epico;
+                    }
+                    else if (r == 4)
+                    {
+                        return Raridade.Lendario;
+                    }
+                }
+
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("Raridade inválida. Digite um número de 1 a 4.");
+                Console.ResetColor();
+            }
+        }
+
+        static double LerPreco()
+        {
+            double preco;
+
+            Console.WriteLine("Preço: ");
+
+            while (!double.TryParse(Console.ReadLine(), out preco) || preco < 0)
             {
                 Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine("Raridade inválida.");
+                Console.WriteLine("Digite um preço válido (não negativo).");
                 Console.ResetColor();
-                return Raridade.Comum;
+
+                Console.Write("Preço: ");
             }
 
-            if (r == 2)
+            return preco;
+        }
+
+        static int LerNumero(string mensagem)
+        {
+            int valor;
+
+            Console.WriteLine(mensagem);
+
+            while (!int.TryParse(Console.ReadLine(), out valor) || valor < 0)
             {
-                return Raridade.Raro;
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("Digite um número válido (não negativo).");
+                Console.ResetColor();
+
+                Console.WriteLine(mensagem);
             }
 
-            if (r == 3)
-            {
-                return Raridade.Epico;
-            }
-
-            if (r == 4)
-            {
-                return Raridade.Lendario;
-            }
-
-            return Raridade.Comum;
+            return valor;
         }
     }
 }
